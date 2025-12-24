@@ -13,8 +13,11 @@ public class GameManager : MonoBehaviour
 	readonly Vector3 playerStartPosition = new(-paddleInitialDist, 0f, 0f);
 	readonly Vector3 enemyStartPosition = new(paddleInitialDist, 0f, 0f);
 
-	const float envInitialZoom = 5;
-    float currentZoomMult;
+    const float goalInitialDist = 10;
+    readonly Vector3 leftGoalStartPos = new(-goalInitialDist, 0f, 0f);
+    readonly Vector3 rightGoalStartPos = new(goalInitialDist, 0f, 0f);
+
+    const float camOrthoInitialSize = 5;
     
     [Header("Objects")]
     [SerializeField] private Player player;
@@ -30,11 +33,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private GameObject topBorder;
 	[SerializeField] private GameObject bottomBorder;
+    [SerializeField] private GoalArea leftGoal;
+    [SerializeField] private GoalArea rightGoal;
 
-	private int playerScore;
+    private int playerScore;
     private int enemyScore;
 
-    private bool gameActionable = false;
+    private bool gameActionable = false;    // True when ball and paddles moving
 
     protected void Awake()
     {
@@ -70,18 +75,7 @@ public class GameManager : MonoBehaviour
 
         if (gameActionable)
         {
-            currentZoomMult += 0.08f * Time.deltaTime;
-            float environmentZoom = envInitialZoom * currentZoomMult;
-            float paddleZoom = paddleInitialDist * currentZoomMult;
-
-			cam.orthographicSize = environmentZoom;
-            
-			topBorder.transform.position = envInitialZoom * Vector2.up;
-            bottomBorder.transform.position = envInitialZoom * Vector2.down;
-
-            // Zoom for players
-            player.SetDistFromCenter(paddleInitialDist * currentZoomMult);
-            enemy.SetDistFromCenter(paddleInitialDist * currentZoomMult);
+            // TODO lerp zoom based on ball speed
         }
     }
 
@@ -104,9 +98,6 @@ public class GameManager : MonoBehaviour
         player.transform.position = playerStartPosition;
         enemy.transform.position = enemyStartPosition;
         Ball.Instance.transform.position = Vector3.zero;
-
-        // Reset size
-        currentZoomMult = 1;
 
         // Wait a second before starting the round.
         yield return new WaitForSeconds(1f);

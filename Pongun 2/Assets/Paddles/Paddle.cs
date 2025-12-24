@@ -5,6 +5,7 @@ using UnityEngine;
 public abstract class Paddle : MonoBehaviour
 {
     protected const float paddleSpeed = 8f;
+    protected const float yBounds = 3.5f;           // The y position bounds for the paddle movement
     protected const float specialInterval = 5f;
     protected const float specialDuration = 0.1f;
 
@@ -90,7 +91,7 @@ public abstract class Paddle : MonoBehaviour
 
     public void SetDistFromCenter(float _dist)
     {
-        distFromCenter -= _dist;
+        distFromCenter = _dist;
     }
 
     public virtual void Actionable()
@@ -103,11 +104,6 @@ public abstract class Paddle : MonoBehaviour
 	/// Move the paddle. This is called in FixedUpdate, and is implemented in child classes.
 	/// </summary>
 	protected abstract void Move();
-
-    protected void Zoom(float newX)
-    {
-        distFromCenter = newX;
-    }
 
     /// <summary>
     /// Fire the paddle's gun.

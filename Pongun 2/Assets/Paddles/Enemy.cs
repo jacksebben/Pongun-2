@@ -72,7 +72,8 @@ public class Enemy : Paddle
             // Have the rigidbody follow y-position of the ball at a certain speed.
             Vector3 newPos = rb.position + (paddleSpeed * Time.fixedDeltaTime * new Vector2(0f, verticalDistance).normalized);
             newPos.x = distFromCenter;
-			rb.MovePosition(newPos);
+            newPos.y = Mathf.Clamp(newPos.y, -yBounds, yBounds);
+            rb.MovePosition(newPos);
         }
     }
 

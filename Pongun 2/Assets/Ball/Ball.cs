@@ -14,9 +14,10 @@ public class Ball : MonoBehaviour
     {
         Normal,
         Fast,
+        Accelerated,
         Ludicrous,
-        Overdrive,
-        Unprecedented
+        Supersonic,
+        Unbelievable
     }
     public struct SpeedInfo
     {
@@ -40,26 +41,33 @@ public class Ball : MonoBehaviour
             startingSpeed = 10f,
             growthRate = 0.7f,
             color = Color.yellow,
-            particleLifetime = 0.1f,
+            particleLifetime = 0.15f,
         }},
-        {Speed.Ludicrous, new SpeedInfo() {
+        {Speed.Accelerated, new SpeedInfo() {
             startingSpeed = 16f,
             growthRate = 0.5f,
             color = Color.red,
-            particleLifetime = 0.15f,
+            particleLifetime = 0.3f,
         }},
-        {Speed.Overdrive, new SpeedInfo() {
-            startingSpeed = 20f,
+        {Speed.Ludicrous, new SpeedInfo() {
+            startingSpeed = 21f,
             growthRate = 0.3f,
             color = Color.magenta,
-            particleLifetime = 0.2f,
+            particleLifetime = 0.45f,
         }},
-        {Speed.Unprecedented, new SpeedInfo()
+        {Speed.Supersonic, new SpeedInfo()
         {
             startingSpeed = 25f,
-            growthRate = 0.01f,
+            growthRate = 0.05f,
             color = Color.cyan,
-            particleLifetime = 0.25f,
+            particleLifetime = 0.6f,
+        }},
+        {Speed.Unbelievable, new SpeedInfo()
+        {
+            startingSpeed = 30f,
+            growthRate = 0.01f,
+            color = Color.springGreen,
+            particleLifetime = 1.0f,
         }}
     };
 
