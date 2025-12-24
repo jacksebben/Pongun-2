@@ -30,8 +30,9 @@ public class Player : Paddle
         // Use the paddle's rigidbody to move the paddle.
         Vector3 newPos = rb.position + (paddleSpeed * Time.fixedDeltaTime * inputDirection);
         newPos.x = -distFromCenter;
+        newPos.y = Mathf.Clamp(newPos.y, -yBounds, yBounds);
 
-		rb.MovePosition(newPos);
+        rb.MovePosition(newPos);
     }
 
 	protected override void Fire()
