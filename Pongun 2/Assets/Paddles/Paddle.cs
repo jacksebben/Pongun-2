@@ -85,7 +85,7 @@ public abstract class Paddle : MonoBehaviour
         EnableSpecial(false, false);
         lastTimeSpecial = Time.time - 1.5f;
 
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
     }
 
     public void SetDistFromCenter(float _dist)

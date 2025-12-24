@@ -87,7 +87,7 @@ public class Ball : MonoBehaviour
         if (isStarting) { return; }
         
         // Ensure that the ball is moving no faster than the current max speed.
-        rb.velocity = Vector2.ClampMagnitude(rb.velocity, currentMaxSpeed);
+        rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, currentMaxSpeed);
 
         // Add slight force to the ball to ensure that it doesn't get stuck.
         // The flight force will pull it towards the horizontal middle of the stage, or the x-axis.
@@ -106,7 +106,7 @@ public class Ball : MonoBehaviour
         SetSpeedState(Speed.Normal);
 
         // Reset the ball's velocity and position.
-        rb.velocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
 
         // Give the ball a random spin.
         float randomDirection = Random.Range(0, 2) * 2 - 1;
@@ -124,22 +124,22 @@ public class Ball : MonoBehaviour
 
         // Use rigidbody to shoot ball in random direction.
         float randomDirection = Random.Range(0, 2) * 2 - 1;
-        rb.velocity = new Vector2(Random.Range(-0.5f, 0.5f), randomDirection).normalized * currentMaxSpeed;
+        rb.linearVelocity = new Vector2(Random.Range(-0.5f, 0.5f), randomDirection).normalized * currentMaxSpeed;
     }
 
     public bool TryFlipVelocity(int sideSign)
     {
         int posSign = transform.position.x < 0 ? -1 : 1;
 		//int velSign = rb.GetPointVelocity(transform.position).x < 0 ? -1 : 1;
-		int velSign = rb.velocity.x < 0 ? -1 : 1;
+		int velSign = rb.linearVelocity.x < 0 ? -1 : 1;
 
 		if (posSign != velSign || posSign != sideSign)
             return false;
         
-        Vector3 newVel = rb.velocity;
+        Vector3 newVel = rb.linearVelocity;
         newVel.x *= -1;
         newVel.y *= -1;
-        rb.velocity = newVel;
+        rb.linearVelocity = newVel;
 
         return true;
     }
@@ -149,7 +149,7 @@ public class Ball : MonoBehaviour
         Vector2 ballPosition = rb.position;
 
         // Predict the ball's position and point the gun at it
-        Vector2 aimPosition = ballPosition + rb.velocity * seconds;
+        Vector2 aimPosition = ballPosition + rb.linearVelocity * seconds;
 
         // If ball is going to bounce off of wall, do some Vector math to predict where it will bounce.
         if (Mathf.Abs(aimPosition.y) > 4.2f)
@@ -251,7 +251,7 @@ public class Ball : MonoBehaviour
             float side = Mathf.Sign(rb.position.x - bulletOwner.transform.position.x);
 
             // Set the ball's velocity.
-            rb.velocity = new Vector2(Mathf.Abs(rb.velocity.x) * side, rb.velocity.y);
+            rb.linearVelocity = new Vector2(Mathf.Abs(rb.linearVelocity.x) * side, rb.linearVelocity.y);
         }
         else if (collision.transform.root.TryGetComponent(out Paddle paddle))
         {
@@ -259,7 +259,7 @@ public class Ball : MonoBehaviour
             float side = Mathf.Sign(rb.position.x - paddle.transform.position.x);
 
             // Set the ball's velocity.
-            rb.velocity = new Vector2(currentMaxSpeed * side, rb.velocity.y);
+            rb.linearVelocity = new Vector2(currentMaxSpeed * side, rb.linearVelocity.y);
         }
     }
 }

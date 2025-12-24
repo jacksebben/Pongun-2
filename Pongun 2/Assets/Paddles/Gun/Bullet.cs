@@ -20,7 +20,7 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, maxLifeTime);
         
         // Initialize the bullet's velocity forward.
-        rb.velocity = transform.right * bulletSpeed;
+        rb.linearVelocity = transform.right * bulletSpeed;
     }
 
     public void Init(Paddle bulletOwner)
